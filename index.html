@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configure Nosh AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FAFAFA;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .lang-selector {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .lang-selector select {
+            padding: 8px 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .lang-selector select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo-icon {
+            width: 72px;
+            height: 72px;
+            background: #4CAF50;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 36px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .logo p {
+            color: #757575;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .step {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #F5F5F5;
+        }
+
+        .step:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .step-content {
+            margin-left: 40px;
+        }
+
+        .step-content p {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+        }
+
+        .btn-outline:hover {
+            background: #E8F5E9;
+        }
+
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: #43A047;
+        }
+
+        .btn-primary:disabled {
+            background: #C8E6C9;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .input-group input::placeholder {
+            color: #BDBDBD;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 32px;
+            color: white;
+        }
+
+        .success-message h2 {
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .success-message p {
+            color: #757575;
+            font-size: 14px;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #9E9E9E;
+            margin-top: 8px;
+        }
+
+        .warning {
+            background: #FFF3E0;
+            border-left: 3px solid #FF9800;
+            padding: 10px 14px;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+            color: #E65100;
+            margin-top: 12px;
+        }
+
+        .steps-container {
+            display: block;
+        }
+
+        .steps-container.hidden {
+            display: none;
+        }
+
+        code {
+            background: #F5F5F5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #4CAF50;
+        }
+
+        /* RTL Support for Arabic */
+        [dir="rtl"] .step-content {
+            margin-left: 0;
+            margin-right: 40px;
+        }
+
+        [dir="rtl"] .warning {
+            border-left: none;
+            border-right: 3px solid #FF9800;
+            border-radius: 8px 0 0 8px;
+        }
+
+        [dir="rtl"] .lang-selector {
+            justify-content: flex-start;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 24px 16px;
+            }
+
+            .step-content {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            [dir="rtl"] .step-content {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-selector">
+            <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="pt">Português</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="nl">Nederlands</option>
+                <option value="ru">Русский</option>
+                <option value="ar">العربية</option>
+                <option value="zh">中文</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <div class="logo">
+                <div class="logo-icon">🍽️</div>
+                <h1>Nosh</h1>
+                <p id="subtitle">Configure Google AI</p>
+            </div>
+
+            <div class="steps-container" id="stepsContainer">
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title" id="step1Title">Open Google AI Studio</div>
+                    </div>
+                    <div class="step-content">
+                        <p id="step1Desc">Click the button below to open Google AI Studio. Sign in with your Google account.</p>
+                        <a href="https://aistudio.google.com/apikey" target="_blank" class="btn btn-outline" id="step1Btn">
+                            Open Google AI Studio
+                        </a>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title" id="step2Title">Create API Key</div>
+                    </div>
+                    <div class="step-content">
+                        <p id="step2Desc1">Click on <strong>"Create API Key"</strong> and then <strong>"Create API key in new project"</strong>.</p>
+                        <p id="step2Desc2">Copy the generated key (starts with <code>AIza...</code>).</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title" id="step3Title">Paste the key</div>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <label for="apiKey" id="apiKeyLabel">Your API Key</label>
+                            <input
+                                type="text"
+                                id="apiKey"
+                                placeholder="AIzaSy..."
+                                autocomplete="off"
+                                spellcheck="false"
+                            >
+                        </div>
+                        <p class="help-text" id="helpText">Your key is stored only on your device.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title" id="step4Title">Open in Nosh</div>
+                    </div>
+                    <div class="step-content">
+                        <button class="btn btn-primary" id="openAppBtn" disabled onclick="openApp()">
+                            Open in Nosh
+                        </button>
+                        <div class="warning" id="warningBox" style="display: none;">
+                            If the app doesn't open, copy the key and paste it manually in Nosh settings.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">✓</div>
+                <h2 id="successTitle">Done!</h2>
+                <p id="successDesc">Nosh should open automatically. If it doesn't, go back to the app and paste the key manually.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                pageTitle: "Configure Nosh AI",
+                subtitle: "Configure Google AI",
+                step1Title: "Open Google AI Studio",
+                step1Desc: "Click the button below to open Google AI Studio. Sign in with your Google account.",
+                step1Btn: "Open Google AI Studio",
+                step2Title: "Create API Key",
+                step2Desc1: 'Click on <strong>"Create API Key"</strong> and then <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "Copy the generated key (starts with <code>AIza...</code>).",
+                step3Title: "Paste the key",
+                apiKeyLabel: "Your API Key",
+                helpText: "Your key is stored only on your device.",
+                step4Title: "Open in Nosh",
+                openAppBtn: "Open in Nosh",
+                warningBox: "If the app doesn't open, copy the key and paste it manually in Nosh settings.",
+                successTitle: "Done!",
+                successDesc: "Nosh should open automatically. If it doesn't, go back to the app and paste the key manually."
+            },
+            es: {
+                pageTitle: "Configurar Nosh AI",
+                subtitle: "Configurar Google AI",
+                step1Title: "Abrir Google AI Studio",
+                step1Desc: "Haz clic en el botón de abajo para abrir Google AI Studio. Inicia sesión con tu cuenta de Google.",
+                step1Btn: "Abrir Google AI Studio",
+                step2Title: "Crear clave API",
+                step2Desc1: 'Haz clic en <strong>"Create API Key"</strong> y luego en <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "Copia la clave generada (comienza con <code>AIza...</code>).",
+                step3Title: "Pegar la clave",
+                apiKeyLabel: "Tu clave API",
+                helpText: "Tu clave se guarda solo en tu dispositivo.",
+                step4Title: "Abrir en Nosh",
+                openAppBtn: "Abrir en Nosh",
+                warningBox: "Si la app no se abre, copia la clave y pégala manualmente en la configuración de Nosh.",
+                successTitle: "¡Listo!",
+                successDesc: "Nosh debería abrirse automáticamente. Si no se abre, vuelve a la app y pega la clave manualmente."
+            },
+            fr: {
+                pageTitle: "Configurer Nosh AI",
+                subtitle: "Configurer Google AI",
+                step1Title: "Ouvrir Google AI Studio",
+                step1Desc: "Cliquez sur le bouton ci-dessous pour ouvrir Google AI Studio. Connectez-vous avec votre compte Google.",
+                step1Btn: "Ouvrir Google AI Studio",
+                step2Title: "Créer une clé API",
+                step2Desc1: 'Cliquez sur <strong>"Create API Key"</strong> puis sur <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "Copiez la clé générée (commence par <code>AIza...</code>).",
+                step3Title: "Coller la clé",
+                apiKeyLabel: "Votre clé API",
+                helpText: "Votre clé est stockée uniquement sur votre appareil.",
+                step4Title: "Ouvrir dans Nosh",
+                openAppBtn: "Ouvrir dans Nosh",
+                warningBox: "Si l'application ne s'ouvre pas, copiez la clé et collez-la manuellement dans les paramètres de Nosh.",
+                successTitle: "Terminé !",
+                successDesc: "Nosh devrait s'ouvrir automatiquement. Si ce n'est pas le cas, retournez dans l'application et collez la clé manuellement."
+            },
+            pt: {
+                pageTitle: "Configurar Nosh AI",
+                subtitle: "Configurar Google AI",
+                step1Title: "Abrir Google AI Studio",
+                step1Desc: "Clique no botão abaixo para abrir o Google AI Studio. Faça login com sua conta Google.",
+                step1Btn: "Abrir Google AI Studio",
+                step2Title: "Criar chave API",
+                step2Desc1: 'Clique em <strong>"Create API Key"</strong> e depois em <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "Copie a chave gerada (começa com <code>AIza...</code>).",
+                step3Title: "Colar a chave",
+                apiKeyLabel: "Sua chave API",
+                helpText: "Sua chave fica salva apenas no seu celular.",
+                step4Title: "Abrir no Nosh",
+                openAppBtn: "Abrir no Nosh",
+                warningBox: "Se o app não abrir, copie a chave e cole manualmente nas configurações do Nosh.",
+                successTitle: "Pronto!",
+                successDesc: "O Nosh deve abrir automaticamente. Se não abrir, volte ao app e cole a chave manualmente."
+            },
+            de: {
+                pageTitle: "Nosh AI konfigurieren",
+                subtitle: "Google AI konfigurieren",
+                step1Title: "Google AI Studio öffnen",
+                step1Desc: "Klicken Sie auf die Schaltfläche unten, um Google AI Studio zu öffnen. Melden Sie sich mit Ihrem Google-Konto an.",
+                step1Btn: "Google AI Studio öffnen",
+                step2Title: "API-Schlüssel erstellen",
+                step2Desc1: 'Klicken Sie auf <strong>"Create API Key"</strong> und dann auf <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "Kopieren Sie den generierten Schlüssel (beginnt mit <code>AIza...</code>).",
+                step3Title: "Schlüssel einfügen",
+                apiKeyLabel: "Ihr API-Schlüssel",
+                helpText: "Ihr Schlüssel wird nur auf Ihrem Gerät gespeichert.",
+                step4Title: "In Nosh öffnen",
+                openAppBtn: "In Nosh öffnen",
+                warningBox: "Wenn die App nicht öffnet, kopieren Sie den Schlüssel und fügen Sie ihn manuell in den Nosh-Einstellungen ein.",
+                successTitle: "Fertig!",
+                successDesc: "Nosh sollte automatisch öffnen. Falls nicht, gehen Sie zurück zur App und fügen Sie den Schlüssel manuell ein."
+            },
+            it: {
+                pageTitle: "Configura Nosh AI",
+                subtitle: "Configura Google AI",
+                step1Title: "Apri Google AI Studio",
+                step1Desc: "Clicca il pulsante qui sotto per aprire Google AI Studio. Accedi con il tuo account Google.",
+                step1Btn: "Apri Google AI Studio",
+                step2Title: "Crea chiave API",
+                step2Desc1: 'Clicca su <strong>"Create API Key"</strong> e poi su <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "Copia la chiave generata (inizia con <code>AIza...</code>).",
+                step3Title: "Incolla la chiave",
+                apiKeyLabel: "La tua chiave API",
+                helpText: "La tua chiave viene salvata solo sul tuo dispositivo.",
+                step4Title: "Apri in Nosh",
+                openAppBtn: "Apri in Nosh",
+                warningBox: "Se l'app non si apre, copia la chiave e incollala manualmente nelle impostazioni di Nosh.",
+                successTitle: "Fatto!",
+                successDesc: "Nosh dovrebbe aprirsi automaticamente. Se non si apre, torna all'app e incolla la chiave manualmente."
+            },
+            nl: {
+                pageTitle: "Nosh AI configureren",
+                subtitle: "Google AI configureren",
+                step1Title: "Google AI Studio openen",
+                step1Desc: "Klik op de knop hieronder om Google AI Studio te openen. Log in met je Google-account.",
+                step1Btn: "Google AI Studio openen",
+                step2Title: "API-sleutel maken",
+                step2Desc1: 'Klik op <strong>"Create API Key"</strong> en vervolgens op <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "Kopieer de gegenereerde sleutel (begint met <code>AIza...</code>).",
+                step3Title: "Sleutel plakken",
+                apiKeyLabel: "Je API-sleutel",
+                helpText: "Je sleutel wordt alleen op je apparaat opgeslagen.",
+                step4Title: "Openen in Nosh",
+                openAppBtn: "Openen in Nosh",
+                warningBox: "Als de app niet opent, kopieer de sleutel en plak deze handmatig in de Nosh-instellingen.",
+                successTitle: "Klaar!",
+                successDesc: "Nosh zou automatisch moeten openen. Als dat niet gebeurt, ga terug naar de app en plak de sleutel handmatig."
+            },
+            ru: {
+                pageTitle: "Настроить Nosh AI",
+                subtitle: "Настроить Google AI",
+                step1Title: "Открыть Google AI Studio",
+                step1Desc: "Нажмите кнопку ниже, чтобы открыть Google AI Studio. Войдите с помощью своего аккаунта Google.",
+                step1Btn: "Открыть Google AI Studio",
+                step2Title: "Создать API-ключ",
+                step2Desc1: 'Нажмите <strong>"Create API Key"</strong>, затем <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "Скопируйте сгенерированный ключ (начинается с <code>AIza...</code>).",
+                step3Title: "Вставить ключ",
+                apiKeyLabel: "Ваш API-ключ",
+                helpText: "Ваш ключ хранится только на вашем устройстве.",
+                step4Title: "Открыть в Nosh",
+                openAppBtn: "Открыть в Nosh",
+                warningBox: "Если приложение не открывается, скопируйте ключ и вставьте его вручную в настройках Nosh.",
+                successTitle: "Готово!",
+                successDesc: "Nosh должен открыться автоматически. Если нет, вернитесь в приложение и вставьте ключ вручную."
+            },
+            ar: {
+                pageTitle: "إعداد Nosh AI",
+                subtitle: "إعداد Google AI",
+                step1Title: "فتح Google AI Studio",
+                step1Desc: "انقر على الزر أدناه لفتح Google AI Studio. سجّل الدخول بحساب Google الخاص بك.",
+                step1Btn: "فتح Google AI Studio",
+                step2Title: "إنشاء مفتاح API",
+                step2Desc1: 'انقر على <strong>"Create API Key"</strong> ثم <strong>"Create API key in new project"</strong>.',
+                step2Desc2: "انسخ المفتاح المُنشأ (يبدأ بـ <code>AIza...</code>).",
+                step3Title: "لصق المفتاح",
+                apiKeyLabel: "مفتاح API الخاص بك",
+                helpText: "يتم حفظ مفتاحك على جهازك فقط.",
+                step4Title: "فتح في Nosh",
+                openAppBtn: "فتح في Nosh",
+                warningBox: "إذا لم يفتح التطبيق، انسخ المفتاح والصقه يدوياً في إعدادات Nosh.",
+                successTitle: "تم!",
+                successDesc: "سيفتح Nosh تلقائياً. إذا لم يفتح، ارجع إلى التطبيق والصق المفتاح يدوياً."
+            },
+            zh: {
+                pageTitle: "配置 Nosh AI",
+                subtitle: "配置 Google AI",
+                step1Title: "打开 Google AI Studio",
+                step1Desc: "点击下方按钮打开 Google AI Studio。使用您的 Google 账号登录。",
+                step1Btn: "打开 Google AI Studio",
+                step2Title: "创建 API 密钥",
+                step2Desc1: '点击 <strong>"Create API Key"</strong>，然后点击 <strong>"Create API key in new project"</strong>。',
+                step2Desc2: "复制生成的密钥（以 <code>AIza...</code> 开头）。",
+                step3Title: "粘贴密钥",
+                apiKeyLabel: "您的 API 密钥",
+                helpText: "您的密钥仅保存在您的设备上。",
+                step4Title: "在 Nosh 中打开",
+                openAppBtn: "在 Nosh 中打开",
+                warningBox: "如果应用未打开，请复制密钥并在 Nosh 设置中手动粘贴。",
+                successTitle: "完成！",
+                successDesc: "Nosh 应该会自动打开。如果没有，请返回应用并手动粘贴密钥。"
+            },
+            hi: {
+                pageTitle: "Nosh AI कॉन्फ़िगर करें",
+                subtitle: "Google AI कॉन्फ़िगर करें",
+                step1Title: "Google AI Studio खोलें",
+                step1Desc: "Google AI Studio खोलने के लिए नीचे दिए गए बटन पर क्लिक करें। अपने Google खाते से साइन इन करें।",
+                step1Btn: "Google AI Studio खोलें",
+                step2Title: "API कुंजी बनाएं",
+                step2Desc1: '<strong>"Create API Key"</strong> पर क्लिक करें और फिर <strong>"Create API key in new project"</strong> पर।',
+                step2Desc2: "जनरेट की गई कुंजी कॉपी करें (<code>AIza...</code> से शुरू होती है)।",
+                step3Title: "कुंजी पेस्ट करें",
+                apiKeyLabel: "आपकी API कुंजी",
+                helpText: "आपकी कुंजी केवल आपके डिवाइस पर सहेजी जाती है।",
+                step4Title: "Nosh में खोलें",
+                openAppBtn: "Nosh में खोलें",
+                warningBox: "यदि ऐप नहीं खुलता है, तो कुंजी कॉपी करें और Nosh सेटिंग्स में मैन्युअल रूप से पेस्ट करें।",
+                successTitle: "हो गया!",
+                successDesc: "Nosh स्वचालित रूप से खुलना चाहिए। यदि नहीं खुलता, तो ऐप पर वापस जाएं और कुंजी मैन्युअल रूप से पेस्ट करें।"
+            }
+        };
+
+        const rtlLanguages = ['ar'];
+
+        function changeLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            // Update page title
+            document.title = t.pageTitle;
+
+            // Update text content
+            document.getElementById('subtitle').textContent = t.subtitle;
+            document.getElementById('step1Title').textContent = t.step1Title;
+            document.getElementById('step1Desc').textContent = t.step1Desc;
+            document.getElementById('step1Btn').textContent = t.step1Btn;
+            document.getElementById('step2Title').textContent = t.step2Title;
+            document.getElementById('step2Desc1').innerHTML = t.step2Desc1;
+            document.getElementById('step2Desc2').innerHTML = t.step2Desc2;
+            document.getElementById('step3Title').textContent = t.step3Title;
+            document.getElementById('apiKeyLabel').textContent = t.apiKeyLabel;
+            document.getElementById('helpText').textContent = t.helpText;
+            document.getElementById('step4Title').textContent = t.step4Title;
+            document.getElementById('openAppBtn').textContent = t.openAppBtn;
+            document.getElementById('warningBox').textContent = t.warningBox;
+            document.getElementById('successTitle').textContent = t.successTitle;
+            document.getElementById('successDesc').textContent = t.successDesc;
+
+            // Handle RTL languages
+            if (rtlLanguages.includes(lang)) {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', lang);
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', lang);
+            }
+
+            // Save preference
+            localStorage.setItem('nosh-lang', lang);
+
+            // Update select
+            document.getElementById('langSelect').value = lang;
+        }
+
+        function detectLanguage() {
+            // Check saved preference
+            const saved = localStorage.getItem('nosh-lang');
+            if (saved && translations[saved]) {
+                return saved;
+            }
+
+            // Detect browser language
+            const browserLang = navigator.language || navigator.userLanguage;
+            const langCode = browserLang.split('-')[0].toLowerCase();
+
+            // Map browser language to our supported languages
+            if (translations[langCode]) {
+                return langCode;
+            }
+
+            // Default to English
+            return 'en';
+        }
+
+        // Initialize
+        const apiKeyInput = document.getElementById('apiKey');
+        const openAppBtn = document.getElementById('openAppBtn');
+        const warningBox = document.getElementById('warningBox');
+        const stepsContainer = document.getElementById('stepsContainer');
+        const successMessage = document.getElementById('successMessage');
+
+        // Set initial language
+        const initialLang = detectLanguage();
+        changeLanguage(initialLang);
+
+        apiKeyInput.addEventListener('input', function() {
+            const value = this.value.trim();
+            const isValid = value.length > 10 && value.startsWith('AIza');
+            openAppBtn.disabled = !isValid;
+        });
+
+        function openApp() {
+            const apiKey = apiKeyInput.value.trim();
+            if (!apiKey) return;
+
+            const deepLink = `noshai://gemini?key=${encodeURIComponent(apiKey)}`;
+            window.location.href = deepLink;
+
+            setTimeout(() => {
+                stepsContainer.classList.add('hidden');
+                successMessage.classList.add('show');
+            }, 500);
+
+            setTimeout(() => {
+                warningBox.style.display = 'block';
+            }, 2000);
+        }
+
+        apiKeyInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !openAppBtn.disabled) {
+                openApp();
+            }
+        });
+    </script>
+</body>
+</html>
